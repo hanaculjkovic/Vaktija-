@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaktija – Namaz Vremena</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══ HEADER / NAV ══ -->
+  <header>
+    <nav id="nav_bar">
+      <a href="index.html">
+        <img src="LOGO1.png" alt="Moja Vaktija" id="logo" />
+      </a>
+      <button id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="links">
+        <ul>
+          <li><a href="home.html"    class="nav-link" data-name="home"   ><span data-i18n="nav_home">POČETNA</span></a></li>
+          <li><a href="zikr.html"    class="nav-link" data-name="zikr"   ><span data-i18n="nav_zikr">DNEVNI ZIKR</span></a></li>
+          <li><a href="about.html"   class="nav-link" data-name="about"  ><span data-i18n="nav_about">O NAMA</span></a></li>
+          <li><a href="contact.html" class="nav-link" data-name="contact"><span data-i18n="nav_contact">KONTAKT</span></a></li>
+          <li><a href="login.html"   class="nav-link" data-name="login"  ><span data-i18n="nav_login">PRIJAVA</span></a></li>
+          <li><a href="index.html"   class="nav-link" data-name="signout" id="signout-link"><span data-i18n="nav_signout">ODJAVA</span></a></li>
+        </ul>
+        <div class="lang-toggle">
+          <button class="lang-btn" data-lang="sr">SR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main>
+    <div class="page-content">
+      <div class="home-wrap">
+
+        <!-- City selector bar -->
+        <div class="city-bar">
+          <label for="city-select" data-i18n="home_city_lbl">Odaberite grad:</label>
+          <select id="city-select" class="input-v">
+            <option value="Beograd">Beograd</option>
+            <option value="Novi Sad">Novi Sad</option>
+            <option value="Niš">Niš</option>
+            <option value="Kragujevac">Kragujevac</option>
+            <option value="Subotica">Subotica</option>
+            <option value="Zrenjanin">Zrenjanin</option>
+            <option value="Pančevo">Pančevo</option>
+            <option value="Šabac">Šabac</option>
+            <option value="Kraljevo">Kraljevo</option>
+            <option value="Smederevo">Smederevo</option>
+          </select>
+        </div>
+
+        <!-- Prayer table injected by JS -->
+        <div id="prayer-container">
+          <div class="loading-box">
+            <div class="spinner"></div>
+            <p data-i18n="home_loading">Učitavam vremena...</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer><p data-i18n="footer">moja.vaktija ©</p></footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

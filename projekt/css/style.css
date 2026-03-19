@@ -1,0 +1,659 @@
+/* ============================================================
+   MOJA VAKTIJA — Global Stylesheet
+   Colors: sage green #4f5b45 | terracotta #D08C60 | cream #FFF7E3
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Raleway:wght@400;600;700&display=swap');
+
+/* ── Variables ── */
+:root {
+  --green:        #4f5b45;
+  --green-dark:   #3a4433;
+  --green-mid:    #5a6a50;
+  --terracotta:   #D08C60;
+  --terra-dark:   #b5703e;
+  --cream:        #FFF7E3;
+  --cream-dim:    #fff7e3c0;
+  --cream-card:   #fff7e3dd;
+  --text-green:   #4F5B45;
+  --text-cream:   #FFF7E3;
+  --nav-h:        130px;
+  --footer-h:     80px;
+  --shadow:       0 4px 20px rgba(0,0,0,0.3);
+  --radius:       10px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Merriweather', serif;
+  background-color: var(--green);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Arabesque background image overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("../img/background.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+  z-index: 0;
+}
+
+/* All content above bg */
+header, main, footer, nav { position: relative; z-index: 1; }
+main { flex: 1; }
+
+/* ── Links ── */
+a { text-decoration: none; color: var(--text-cream); }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+#nav_bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  width: 100%;
+  height: var(--nav-h);
+  background-color: var(--green);
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+#logo {
+  width: 90px;
+  height: 100px;
+  object-fit: contain;
+}
+
+#links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+#links ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#links ul li {
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-cream);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+#links ul li:hover { color: var(--terracotta); }
+
+.nav-link.active li {
+  color: var(--terracotta) !important;
+  border-bottom-color: var(--terracotta);
+}
+
+/* Language toggle */
+.lang-toggle {
+  display: flex;
+  gap: 6px;
+  margin-left: 20px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(255,247,227,0.4);
+  color: var(--text-cream);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--cream);
+}
+
+/* Hamburger (mobile) */
+#hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+
+#hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--text-cream);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  width: 100%;
+  height: var(--footer-h);
+  background-color: var(--terracotta);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-family: 'Raleway', sans-serif;
+  letter-spacing: 0.06em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   PAGE WRAPPER
+   ============================================================ */
+.page-content {
+  padding-top: calc(var(--nav-h) + 40px);
+  padding-bottom: calc(var(--footer-h) + 40px);
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card-vaktija {
+  background-color: var(--cream-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card-header-vaktija {
+  background-color: rgba(58,68,51,0.92);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 22px 30px;
+  text-align: center;
+}
+
+.card-header-vaktija h1,
+.card-header-vaktija h2 {
+  font-family: 'Raleway', sans-serif;
+  color: var(--cream);
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.card-header-vaktija p {
+  color: rgba(255,247,227,0.7);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  margin-top: 4px;
+  font-family: 'Raleway', sans-serif;
+}
+
+.card-body-vaktija { padding: 30px 36px; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-terra {
+  background-color: var(--terracotta);
+  color: var(--cream);
+  border: none;
+  border-radius: 5px;
+  padding: 10px 32px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-terra:hover { background: var(--terra-dark); color: var(--cream); transform: translateY(-1px); }
+.btn-terra:active { transform: translateY(0); }
+
+.btn-outline-terra {
+  background: transparent;
+  border: 2px solid var(--terracotta);
+  color: var(--terracotta);
+  border-radius: 5px;
+  padding: 8px 28px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+.btn-outline-terra:hover { background: var(--terracotta); color: var(--cream); }
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.form-group-v {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.form-group-v label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-green);
+  font-family: 'Raleway', sans-serif;
+  margin-bottom: 5px;
+}
+
+.input-v {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #d4c9b0;
+  border-radius: 5px;
+  background: var(--cream);
+  font-family: 'Merriweather', serif;
+  font-size: 0.88rem;
+  color: var(--text-green);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-v:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(208,140,96,0.15);
+}
+
+.input-v.is-invalid { border-color: #c0392b; }
+
+.helper-text {
+  display: none;
+  font-size: 0.71rem;
+  color: var(--terra-dark);
+  font-style: italic;
+  margin-top: 3px;
+  font-family: 'Raleway', sans-serif;
+}
+
+.input-v:focus ~ .helper-text { display: block; }
+
+.error-msg {
+  display: none;
+  font-size: 0.72rem;
+  color: #c0392b;
+  font-weight: 700;
+  margin-top: 3px;
+  font-family: 'Raleway', sans-serif;
+}
+
+.error-msg.show { display: block; }
+
+textarea.input-v { resize: vertical; min-height: 110px; }
+
+/* Select arrow */
+select.input-v {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D08C60' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+.landing-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+
+.landing-card {
+  width: 100%;
+  max-width: 480px;
+}
+
+.landing-card .card-body-vaktija { text-align: center; padding: 40px; }
+
+.landing-logo-big {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.landing-title {
+  font-family: 'Raleway', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-green);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.landing-sub {
+  font-size: 0.78rem;
+  color: #6b5740;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Raleway', sans-serif;
+  margin-bottom: 28px;
+}
+
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8a7560;
+  font-size: 0.78rem;
+  font-family: 'Raleway', sans-serif;
+  margin: 14px 0;
+}
+
+.divider-or::before,
+.divider-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #d4c9b0;
+}
+
+/* ============================================================
+   HOME — Prayer Times
+   ============================================================ */
+.home-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.city-bar {
+  background: rgba(58,68,51,0.85);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.city-bar label {
+  color: rgba(255,247,227,0.85);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.city-bar select { flex: 1; min-width: 180px; }
+
+/* Prayer table */
+.prayer-card { overflow: hidden; }
+
+.prayer-card h2 {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.1em;
+  background: rgba(58,68,51,0.92);
+  padding: 16px 24px;
+}
+
+.prayer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prayer-table thead { background: rgba(0,0,0,0.06); }
+
+.prayer-table th {
+  padding: 10px 20px;
+  font-size: 0.7rem;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-green);
+  text-align: left;
+}
+
+.prayer-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  font-size: 1rem;
+  color: var(--text-green);
+  font-family: 'Merriweather', serif;
+}
+
+.prayer-table td:first-child {
+  font-weight: 700;
+  color: var(--terra-dark);
+}
+
+.prayer-table tr.now-row { background: rgba(208,140,96,0.12); }
+.prayer-table tr:hover   { background: rgba(208,140,96,0.07); }
+
+.sub-name {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: #7a6a55;
+  font-family: 'Raleway', sans-serif;
+}
+
+/* Extra times */
+.extra-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.extra-card {
+  flex: 1;
+  min-width: 140px;
+  background: var(--cream-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.extra-card .el { font-size: 0.68rem; font-family: 'Raleway', sans-serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-green); margin-bottom: 6px; }
+.extra-card .ev { font-size: 1.6rem; font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--terra-dark); }
+
+/* Spinner */
+.loading-box { text-align: center; padding: 50px 20px; color: var(--cream); }
+.spinner { width: 38px; height: 38px; border: 3px solid rgba(255,247,227,0.25); border-top-color: var(--terracotta); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   DNEVNI ZIKR
+   ============================================================ */
+.zikr-wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+.zikr-arabic {
+  font-size: 1.7rem;
+  direction: rtl;
+  text-align: center;
+  color: var(--terra-dark);
+  line-height: 1.9;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d4c9b0;
+}
+
+.zikr-latin { font-style: italic; color: #6b5740; text-align: center; margin-bottom: 14px; font-family: 'Merriweather', serif; font-size: 0.9rem; }
+
+.zikr-translation { font-family: 'Merriweather', serif; font-size: 0.92rem; line-height: 1.9; color: var(--text-green); }
+
+.counter-box { text-align: center; padding-top: 22px; margin-top: 22px; border-top: 1px solid #d4c9b0; }
+.counter-num { font-family: 'Raleway', sans-serif; font-size: 3.5rem; font-weight: 700; color: var(--terracotta); line-height: 1; margin-bottom: 6px; }
+.counter-lbl { font-size: 0.7rem; font-family: 'Raleway', sans-serif; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5740; margin-bottom: 14px; }
+.counter-btns { display: flex; gap: 10px; justify-content: center; }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+.about-profile { display: flex; gap: 26px; align-items: flex-start; margin-bottom: 24px; }
+
+.about-avatar {
+  width: 110px; height: 110px; border-radius: 50%;
+  object-fit: cover; border: 3px solid var(--terracotta);
+  background: #d4c9b0; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; color: #7a6a55;
+}
+
+.about-name { font-family: 'Raleway', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-green); margin-bottom: 4px; }
+.about-role { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); font-family: 'Raleway', sans-serif; font-weight: 700; margin-bottom: 10px; }
+.about-text { font-family: 'Merriweather', serif; font-size: 0.9rem; line-height: 1.85; color: var(--text-green); }
+.divider-line { height: 1px; background: #d4c9b0; margin: 22px 0; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-wrap { max-width: 580px; margin: 0 auto; padding: 0 16px; }
+
+/* ============================================================
+   SUCCESS
+   ============================================================ */
+.success-wrap { max-width: 460px; margin: 0 auto; padding: 0 16px; text-align: center; }
+
+.success-icon {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: var(--terracotta);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 22px;
+  box-shadow: 0 0 0 10px rgba(208,140,96,0.15), var(--shadow);
+}
+
+.success-icon svg { width: 42px; height: 42px; stroke: var(--cream); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.success-title { font-family: 'Raleway', sans-serif; font-size: 2rem; font-weight: 700; color: var(--cream); letter-spacing: 0.06em; margin-bottom: 12px; }
+.success-sub { font-family: 'Merriweather', serif; font-style: italic; font-size: 0.9rem; color: rgba(255,247,227,0.85); margin-bottom: 28px; line-height: 1.7; }
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+.login-wrap {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 16px;
+}
+
+.login-card { width: 100%; max-width: 420px; }
+.login-card .card-body-vaktija { padding: 32px 36px; }
+
+.login-error {
+  background: rgba(192,57,43,0.1);
+  border: 1px solid rgba(192,57,43,0.35);
+  color: #c0392b;
+  padding: 10px 14px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.login-error.show { display: block; }
+.login-hint { font-size: 0.7rem; color: #8a7560; text-align: center; margin-top: 18px; font-family: 'Raleway', sans-serif; }
+
+/* ============================================================
+   404
+   ============================================================ */
+.notfound-wrap { max-width: 460px; margin: 0 auto; padding: 0 16px; text-align: center; }
+.notfound-num { font-family: 'Raleway', sans-serif; font-size: 6rem; font-weight: 700; color: var(--terracotta); line-height: 1; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  :root { --nav-h: 70px; }
+
+  #logo { width: 60px; height: 68px; }
+
+  #links { display: none; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; width: 100%; background: var(--green-dark); padding: 10px 0; gap: 0; }
+  #links.open { display: flex; }
+  #links ul { flex-direction: column; width: 100%; }
+  #links ul li { padding: 12px 24px; border-bottom: 1px solid rgba(255,247,227,0.1); border-bottom-color: transparent; }
+  .lang-toggle { margin-left: 0; padding: 10px 24px 16px; }
+
+  #hamburger { display: flex; }
+
+  .about-profile { flex-direction: column; align-items: center; text-align: center; }
+  .prayer-table td, .prayer-table th { padding: 10px 12px; font-size: 0.85rem; }
+  .extra-row { flex-direction: column; }
+  .city-bar { flex-direction: column; align-items: stretch; }
+  .card-body-vaktija { padding: 20px 18px; }
+}
+
+@media (max-width: 480px) {
+  .landing-title { font-size: 1.5rem; }
+  .zikr-arabic { font-size: 1.2rem; }
+  .prayer-card h2 { font-size: 1.2rem; }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+@keyframes pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); color: var(--terracotta); }
+}
